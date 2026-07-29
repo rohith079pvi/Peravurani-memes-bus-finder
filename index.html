@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peravurani Bus Finder</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="icon" href="assets/logo.png">
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="container header">
+
+            <div class="brand">
+
+                <img src="assets/logo.png" alt="Logo">
+
+                <div>
+
+                    <h1>Peravurani Bus Finder</h1>
+
+                    <p>Powered by Peravurani Memes</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- Hero -->
+
+    <section class="hero">
+
+    <div class="container">
+
+        <h2>Find TNSTC Bus Timings Instantly</h2>
+
+        <p>Search buses between Peravurani and nearby towns in seconds.</p>
+
+        <div class="live-info">
+
+            <div id="todayDate">📅 Loading...</div>
+
+            <div id="liveClock">🕒 Loading...</div>
+
+        </div>
+
+    </div>
+
+</section>
+    <!-- Search -->
+
+    <section class="search-section">
+
+        <div class="container">
+
+            <div class="search-box">
+
+                <div class="field">
+
+                    <label>From</label>
+
+                    <input
+                        type="text"
+                        id="from"
+                        placeholder="Enter starting place"
+                        autocomplete="off">
+
+                    <div id="fromSuggestions" class="suggestions"></div>
+
+                </div>
+
+                <button id="swapBtn" onclick="swapPlaces()">⇄</button>
+
+                <div class="field">
+
+                    <label>To</label>
+
+                    <input
+                        type="text"
+                        id="to"
+                        placeholder="Enter destination"
+                        autocomplete="off">
+
+                    <div id="toSuggestions" class="suggestions"></div>
+
+                </div>
+
+                <button id="searchBtn" onclick="searchBus()">
+
+                    🔍 Search Bus
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Popular Routes -->
+
+    <section class="popular">
+
+        <div class="container">
+
+            <h3>Popular Routes</h3>
+
+            <div class="route-grid">
+
+                <button onclick="quickSearch('Peravurani','Pattukkottai')">
+
+                    Peravurani → Pattukkottai
+
+                </button>
+
+                <button onclick="quickSearch('Peravurani','Thanjavur')">
+
+                    Peravurani → Thanjavur
+
+                </button>
+
+                <button onclick="quickSearch('Peravurani','Aranthangi')">
+
+                    Peravurani → Aranthangi
+
+                </button>
+
+                <button onclick="quickSearch('Peravurani','Pudukkottai')">
+
+                    Peravurani → Pudukkottai
+
+                </button>
+
+                <button onclick="quickSearch('Pattukkottai','Peravurani')">
+
+                    Pattukkottai → Peravurani
+
+                </button>
+
+                <button onclick="quickSearch('Thanjavur','Peravurani')">
+
+                    Thanjavur → Peravurani
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Results -->
+
+    <section class="results-section">
+
+        <div class="container">
+
+            <div id="results"></div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <div class="container">
+
+            <p>
+
+                © 2026 Peravurani Bus Finder
+
+            </p>
+
+            <p>
+
+                Designed with ❤️ by Peravurani Memes
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
