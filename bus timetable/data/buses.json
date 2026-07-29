@@ -1,0 +1,74 @@
+[
+  {
+    "operator": "TNSTC",
+    "type": "Express",
+    "from": "Peravurani",
+    "to": "Pattukkottai",
+    "departure": "06:00 AM",
+    "arrival": "06:45 AM",
+    "via": "Kuruvikarambai • Madukkur"
+  },
+  {
+    "operator": "TNSTC",
+    "type": "Ordinary",
+    "from": "Peravurani",
+    "to": "Pattukkottai",
+    "departure": "07:15 AM",
+    "arrival": "08:05 AM",
+    "via": "Kuruvikarambai"
+  },
+  {
+    "operator": "TNSTC",
+    "type": "Express",
+    "from": "Peravurani",
+    "to": "Thanjavur",
+    "departure": "06:30 AM",
+    "arrival": "08:15 AM",
+    "via": "Orathanadu"
+  },
+  {
+    "operator": "TNSTC",
+    "type": "Express",
+    "from": "Peravurani",
+    "to": "Aranthangi",
+    "departure": "08:00 AM",
+    "arrival": "09:00 AM",
+    "via": "Avanam"
+  },
+  {
+    "operator": "TNSTC",
+    "type": "Ordinary",
+    "from": "Peravurani",
+    "to": "Pudukkottai",
+    "departure": "09:15 AM",
+    "arrival": "10:45 AM",
+    "via": "Karambakudi"
+  },
+  {
+    "operator": "TNSTC",
+    "type": "Express",
+    "from": "Pattukkottai",
+    "to": "Peravurani",
+    "departure": "07:00 AM",
+    "arrival": "07:45 AM",
+    "via": "Kuruvikarambai"
+  },
+  {
+    "operator": "TNSTC",
+    "type": "Express",
+    "from": "Thanjavur",
+    "to": "Peravurani",
+    "departure": "05:30 PM",
+    "arrival": "07:15 PM",
+    "via": "Orathanadu"
+  },
+  {
+    "operator": "TNSTC",
+    "type": "Ordinary",
+    "from": "Aranthangi",
+    "to": "Peravurani",
+    "departure": "04:00 PM",
+    "arrival": "05:10 PM",
+    "via": "Avanam"
+  }
+]

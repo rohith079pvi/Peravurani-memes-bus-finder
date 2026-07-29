@@ -1,0 +1,856 @@
+/* ===========================
+   PERAVURANI BUS FINDER V2
+   PART 1
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f5f7fb;
+    color:#222;
+    line-height:1.6;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+header{
+    background:#ffffff;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:75px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.brand img{
+    width:55px;
+    height:55px;
+    object-fit:contain;
+}
+
+.brand h1{
+    font-size:24px;
+    color:#d32f2f;
+    font-weight:700;
+}
+
+.brand p{
+    color:#666;
+    font-size:13px;
+}
+
+/* ===========================
+   HERO
+=========================== */
+
+.hero{
+
+    background:linear-gradient(135deg,#d32f2f,#ff5252);
+
+    color:white;
+
+    padding:70px 0;
+
+    text-align:center;
+
+}
+
+.hero h2{
+
+    font-size:42px;
+
+    margin-bottom:15px;
+
+    font-weight:700;
+
+}
+
+.hero p{
+
+    font-size:18px;
+
+    opacity:.95;
+
+}
+
+/* ===========================
+   SEARCH SECTION
+=========================== */
+
+.search-section{
+
+    margin-top:-55px;
+
+    margin-bottom:50px;
+
+}
+
+.search-box{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:30px;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
+
+    display:grid;
+
+    grid-template-columns:1fr 80px 1fr 180px;
+
+    gap:20px;
+
+    align-items:end;
+
+}
+
+.field{
+
+    display:flex;
+
+    flex-direction:column;
+
+    position:relative;
+
+}
+
+.field label{
+
+    font-weight:600;
+
+    margin-bottom:10px;
+
+    color:#555;
+
+}
+
+.field input{
+
+    height:55px;
+
+    border:2px solid #e4e4e4;
+
+    border-radius:14px;
+
+    padding:0 18px;
+
+    font-size:16px;
+
+    outline:none;
+
+    transition:.3s;
+
+    background:white;
+
+}
+
+.field input:focus{
+
+    border-color:#d32f2f;
+
+    box-shadow:0 0 0 4px rgba(211,47,47,.12);
+
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+#swapBtn{
+
+    width:60px;
+
+    height:60px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#d32f2f;
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    justify-self:center;
+
+}
+
+#swapBtn:hover{
+
+    transform:rotate(180deg);
+
+    background:#b71c1c;
+
+}
+
+#searchBtn{
+
+    height:55px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#d32f2f;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+#searchBtn:hover{
+
+    background:#b71c1c;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 25px rgba(211,47,47,.35);
+
+}
+
+#searchBtn:disabled{
+
+    opacity:.7;
+
+    cursor:not-allowed;
+
+}
+
+/* ===========================
+   AUTOCOMPLETE
+=========================== */
+
+.suggestions{
+
+    position:absolute;
+
+    top:90px;
+
+    left:0;
+
+    width:100%;
+
+    background:white;
+
+    border-radius:0 0 12px 12px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+
+    display:none;
+
+    z-index:100;
+
+}
+
+.suggestion-item{
+
+    padding:12px 16px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.suggestion-item:hover{
+
+    background:#d32f2f;
+
+    color:white;
+
+}
+/* ===========================
+   POPULAR ROUTES
+=========================== */
+
+.popular{
+    padding:10px 0 40px;
+}
+
+.popular h3{
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:25px;
+    color:#222;
+}
+
+.route-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:18px;
+}
+
+.route-grid button{
+    background:#fff;
+    border:2px solid #ececec;
+    border-radius:16px;
+    padding:18px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+    text-align:left;
+}
+
+.route-grid button:hover{
+    background:#d32f2f;
+    color:#fff;
+    border-color:#d32f2f;
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px rgba(211,47,47,.20);
+}
+
+/* ===========================
+   RESULTS
+=========================== */
+
+.results-section{
+    padding:10px 0 60px;
+}
+
+#results{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+/* ===========================
+   BUS CARD
+=========================== */
+
+.bus-card{
+    background:#fff;
+    border-radius:20px;
+    padding:24px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+    border-left:6px solid #d32f2f;
+}
+
+.bus-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+.bus-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.bus-name{
+    font-size:22px;
+    font-weight:700;
+    color:#d32f2f;
+}
+
+.bus-type{
+    background:#e8f5e9;
+    color:#2e7d32;
+    padding:6px 14px;
+    border-radius:50px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.route{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+.time-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.time-box{
+    text-align:center;
+    flex:1;
+}
+
+.time-box h2{
+    font-size:28px;
+    color:#222;
+}
+
+.time-box p{
+    color:#777;
+    font-size:13px;
+}
+
+.arrow{
+    font-size:28px;
+    color:#d32f2f;
+    padding:0 15px;
+}
+
+.via{
+    margin-top:15px;
+    color:#666;
+    font-size:15px;
+}
+
+.badges{
+    display:flex;
+    gap:10px;
+    margin-top:18px;
+    flex-wrap:wrap;
+}
+
+.badge{
+    background:#f1f3f5;
+    color:#444;
+    padding:8px 14px;
+    border-radius:50px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.badge.next{
+    background:#d32f2f;
+    color:#fff;
+}
+
+/* ===========================
+   EMPTY RESULT
+=========================== */
+
+.no-result{
+    background:#fff;
+    border-radius:20px;
+    text-align:center;
+    padding:60px 30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.no-result h2{
+    color:#d32f2f;
+    margin-bottom:10px;
+}
+
+.no-result p{
+    color:#666;
+}
+
+/* ===========================
+   LOADING CARD
+=========================== */
+
+.loading-card{
+    background:#fff;
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.loading-card h3{
+    color:#d32f2f;
+    margin-bottom:10px;
+}
+
+.loading-card p{
+    color:#777;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+    background:#202124;
+    color:#fff;
+    padding:35px 0;
+    text-align:center;
+    margin-top:50px;
+}
+
+footer p{
+    opacity:.9;
+    margin:6px 0;
+    font-size:14px;
+}
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+
+@media(max-width:992px){
+
+    .search-box{
+
+        grid-template-columns:1fr;
+
+        gap:18px;
+
+    }
+
+    #swapBtn{
+
+        width:55px;
+
+        height:55px;
+
+        justify-self:center;
+
+        transform:rotate(90deg);
+
+    }
+
+    #swapBtn:hover{
+
+        transform:rotate(270deg);
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero{
+
+        padding:55px 20px;
+
+    }
+
+    .hero h2{
+
+        font-size:30px;
+
+    }
+
+    .hero p{
+
+        font-size:15px;
+
+    }
+
+    .brand h1{
+
+        font-size:18px;
+
+    }
+
+    .brand p{
+
+        font-size:11px;
+
+    }
+
+    .brand img{
+
+        width:45px;
+
+        height:45px;
+
+    }
+
+    .popular h3{
+
+        font-size:22px;
+
+    }
+
+    .route-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .time-row{
+
+        flex-direction:column;
+
+        gap:15px;
+
+    }
+
+    .arrow{
+
+        transform:rotate(90deg);
+
+    }
+
+    .bus-top{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:10px;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .container{
+
+        width:94%;
+
+    }
+
+    .search-box{
+
+        padding:20px;
+
+        border-radius:18px;
+
+    }
+
+    .field input{
+
+        height:50px;
+
+        font-size:15px;
+
+    }
+
+    #searchBtn{
+
+        height:50px;
+
+        font-size:15px;
+
+    }
+
+    .bus-card{
+
+        padding:18px;
+
+    }
+
+    .bus-name{
+
+        font-size:19px;
+
+    }
+
+    .route{
+
+        font-size:16px;
+
+    }
+
+    .time-box h2{
+
+        font-size:22px;
+
+    }
+
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#f1f1f1;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#d32f2f;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#b71c1c;
+
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.hero{
+
+    animation:fadeUp .8s ease;
+
+}
+
+.search-box{
+
+    animation:fadeUp 1s ease;
+
+}
+
+.bus-card{
+
+    animation:fadeUp .5s ease;
+
+}
+
+.route-grid button{
+
+    animation:fadeUp .6s ease;
+
+}
+
+/* ===========================
+   TRANSITIONS
+=========================== */
+
+button,
+input,
+.bus-card{
+
+    transition:all .3s ease;
+
+}
+
+/* ===========================
+   SELECTION
+=========================== */
+
+::selection{
+
+    background:#d32f2f;
+
+    color:#fff;
+
+}
+
+/* ===========================
+   FOCUS
+=========================== */
+
+button:focus,
+input:focus{
+
+    outline:none;
+
+}
+
+/* ===========================
+   END OF FILE
+/* ===========================
+   LIVE DATE & TIME
+=========================== */
+
+.live-info{
+
+    margin-top:30px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.live-info div{
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(10px);
+
+    color:white;
+
+    padding:12px 22px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    font-size:15px;
+
+    border:1px solid rgba(255,255,255,.25);
+
+}
+
+@media(max-width:768px){
+
+    .live-info{
+
+        flex-direction:column;
+
+        align-items:center;
+
+        gap:12px;
+
+    }
+
+}

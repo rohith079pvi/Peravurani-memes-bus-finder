@@ -1,0 +1,34 @@
+[
+  {
+    "from": "Peravurani",
+    "to": "Pattukkottai",
+    "departure": "06:00 AM",
+    "arrival": "06:45 AM",
+    "type": "TNSTC Ordinary",
+    "via": "Kuruvikarambai"
+  },
+  {
+    "from": "Peravurani",
+    "to": "Pattukkottai",
+    "departure": "06:30 AM",
+    "arrival": "07:10 AM",
+    "type": "Express",
+    "via": "Alangudi"
+  },
+  {
+    "from": "Peravurani",
+    "to": "Pattukkottai",
+    "departure": "07:00 AM",
+    "arrival": "07:45 AM",
+    "type": "TNSTC Ordinary",
+    "via": "Kuruvikarambai"
+  },
+  {
+    "from": "Peravurani",
+    "to": "Thanjavur",
+    "departure": "07:15 AM",
+    "arrival": "09:00 AM",
+    "type": "Express",
+    "via": "Orathanadu"
+  }
+]
